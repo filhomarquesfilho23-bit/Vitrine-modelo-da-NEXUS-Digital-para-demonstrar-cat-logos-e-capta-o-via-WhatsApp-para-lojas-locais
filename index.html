@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS STORE | Vitrines Inteligentes & Captação Local</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0f141f;
+      --surface-2: #161d2c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00ffff;
+      --blue: #00d2ff;
+      --whatsapp: #25d366;
+      --border: rgba(0, 255, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #091322, #0d2137, #091322);
+      border-bottom: 1px solid var(--border);
+      color: var(--cyan);
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      letter-spacing: 0.5px;
+    }
+
+    header {
+      background: radial-gradient(circle at top, rgba(0, 210, 255, 0.14), transparent 70%), var(--surface);
+      padding: 28px 16px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .mode-switch {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 255, 255, 0.16), rgba(0, 210, 255, 0.08));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.15);
+    }
+
+    .quick-tools {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tool-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .tool-status {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .controls {
+      max-width: 960px;
+      margin: 16px auto 12px;
+      padding: 0 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--cyan);
+      color: #05080f;
+      border-color: var(--cyan);
+    }
+
+    .catalog {
+      max-width: 960px;
+      margin: 10px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog {
+        grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #131a29;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 9, 14, 0.88);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 0.7rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 3px 0 5px;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      color: #05080f;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .services-section {
+      display: none;
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 16px;
+      gap: 14px;
+    }
+
+    .services-section.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card h3 {
+      color: #ffffff;
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .service-card .price {
+      color: var(--cyan);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .service-card ul {
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .service-card ul li {
+      margin-bottom: 6px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.8);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--cyan);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-box h3 {
+      color: var(--cyan);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-box p.sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: var(--surface-2);
+      color: #fff;
+    }
+
+    .result-banner {
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+    }
+
+    .result-banner strong {
+      color: var(--cyan);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: var(--whatsapp);
+      color: #05130a;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 14px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ⚡ DEMONSTRAÇÃO AO VIVO • Veja como sua loja pode vender todos os dias pelo Google e WhatsApp
+  </div>
+
+  <header>
+    <div class="brand-title">NEXUS STORE</div>
+    <div class="brand-sub">Modelo de Vitrine Inteligente para Lojas Locais • Piauí</div>
+    <div class="demo-pill">★ Exemplo interativo criado pela NEXUS Digital</div>
+  </header>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btnModeDemo" onclick="switchMode('demo')">
+      🛍️ Testar Loja Modelo
+    </button>
+    <button class="mode-btn" id="btnModePlans" onclick="switchMode('plans')">
+      🚀 Quero na Minha Loja
+    </button>
+  </div>
+
+  <div id="demoContainer">
+    <section class="quick-tools">
+      <button class="tool-btn" onclick="openModal('modalSimulador')">
+        🎯 Simulador de Escolha
+        <span class="tool-status" id="statusSimulador">Ajuda o cliente a decidir</span>
+      </button>
+      <button class="tool-btn" onclick="openModal('modalEntrega')">
+        🛵 Entrega / Retirada
+        <span class="tool-status" id="statusEntrega">Taxa por bairro ou balcão</span>
+      </button>
+    </section>
+
+    <section class="controls">
+      <input 
+        type="text" 
+        id="searchInput" 
+        class="search-input" 
+        placeholder="Testar busca rápida (ex: tênis, relógio, conjunto, combo...)"
+        oninput="filterProducts()"
+      />
+      <div class="filters">
+        <button class="filter-btn active" onclick="setCategory('Todos', this)">Todos</button>
+        <button class="filter-btn" onclick="setCategory('Moda', this)">Moda & Looks</button>
+        <button class="filter-btn" onclick="setCategory('Acessórios', this)">Acessórios</button>
+        <button class="filter-btn" onclick="setCategory('Ofertas', this)">Mais Vendidos</button>
+      </div>
+    </section>
+
+    <main class="catalog" id="catalogGrid"></main>
+  </div>
+
+  <section class="services-section" id="plansContainer">
+    <article class="service-card">
+      <h3>1. Vitrine Google + Catálogo Digital</h3>
+      <div class="price">Entrega Única</div>
+      <ul>
+        <li>✓ Cadastro de até 25 produtos direto na ficha do Google</li>
+        <li>✓ Site-catálogo exclusivo com a marca e cores da sua loja</li>
+        <li>✓ Botão de pedido automático no seu WhatsApp</li>
+        <li>✓ QR Code para aumentar avaliações 5 estrelas no balcão</li>
+      </ul>
+      <a class="btn-buy" id="btnPlan1" href="#" target="_blank">Solicitar este modelo</a>
+    </article>
+
+    <article class="service-card">
+      <h3>2. Vitrine + Vídeos Curtos (Reels/TikTok)</h3>
+      <div class="price">Acompanhamento Mensal</div>
+      <ul>
+        <li>✓ Tudo do pacote Vitrine Google + Catálogo Digital</li>
+        <li>✓ Atualizações semanais no Google Meu Negócio</li>
+        <li>✓ Edição de vídeos curtos dinâmicos das novidades da loja</li>
+        <li>✓ Foco em atrair clientes locais para o WhatsApp e loja física</li>
+      </ul>
+      <a class="btn-buy" id="btnPlan2" href="#" target="_blank">Quero atrair mais clientes</a>
+    </article>
+  </section>
+
+  <a id="floatWhatsApp" class="whatsapp-float" href="#" target="_blank">
+    💬 Quero um site assim para minha loja
+  </a>
+
+  <div class="modal-backdrop" id="modalSimulador" onclick="backdropClose(event, 'modalSimulador')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modalSimulador')">×</button>
+      <h3>Simulador Inteligente</h3>
+      <p class="sub">Exemplo de ferramenta que tira dúvidas do cliente e aumenta as vendas no WhatsApp.</p>
+
+      <div class="form-group">
+        <label>Perfil / Tamanho desejado</label>
+        <select id="perfilSelect" onchange="atualizarSimulador()">
+          <option value="P / Compacto">P / Compacto</option>
+          <option value="M / Padrão" selected>M / Padrão</option>
+          <option value="G / Amplo">G / Amplo</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Objetivo da compra</label>
+        <select id="objetivoSelect" onchange="atualizarSimulador()">
+          <option value="Uso próprio">Uso próprio / Dia a dia</option>
+          <option value="Presente">Para presente (com embalagem)</option>
+        </select>
+      </div>
+
+      <div class="result-banner" id="resultadoSimulador">
+        Opção selecionada: <strong>M / Padrão • Uso próprio</strong> (enviada junto com o pedido).
+      </div>
+
+      <button class="btn-buy" onclick="salvarSimulador()">Aplicar no pedido de teste</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalEntrega" onclick="backdropClose(event, 'modalEntrega')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modalEntrega')">×</button>
+      <h3>Simulador de Entrega</h3>
+      <p class="sub">O cliente já escolhe antes de chamar no atendimento:</p>
+
+      <div class="form-group">
+        <label>Como prefere receber?</label>
+        <select id="entregaSelect" onchange="atualizarEntrega()">
+          <option value="Retirada na loja (Grátis)">Retirar na loja física — Grátis</option>
+          <option value="Entrega rápida na cidade (~R$ 8,00)">Entrega rápida na cidade (~R$ 8,00)</option>
+          <option value="Bairros mais afastados (~R$ 12,00)">Bairros mais afastados (~R$ 12,00)</option>
+        </select>
+      </div>
+
+      <div class="result-banner" id="resultadoEntrega">
+        <strong>Retirada na loja física — Grátis</strong><br>
+        Pronto para retirada no mesmo dia.
+      </div>
+
+      <button class="btn-buy" onclick="salvarEntrega()">Confirmar entrega</button>
+    </div>
+  </div>
+
+  <script>
+    const MEU_WHATSAPP = "5589994315977";
+
+    const itensDemo = [
+      {
+        nome: "Conjunto Executivo Premium",
+        categoria: "Moda",
+        tag: "Mais Pedido",
+        desc: "Exemplo de peça de vestuário com envio automático de tamanho e preço.",
+        preco: "R$ 159,90",
+        imagem: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Relógio Minimalist Black",
+        categoria: "Acessórios",
+        tag: "Destaque",
+        desc: "Ideal para mostrar como acessórios e presentes convertem direto no WhatsApp.",
+        preco: "R$ 189,90",
+        imagem: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Tênis Urbano Comfort",
+        categoria: "Moda",
+        tag: "Novidade",
+        desc: "Vitrine limpa para calçados, roupas e lojas de shopping ou centro.",
+        preco: "R$ 219,90",
+        imagem: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Kit Presente Especial",
+        categoria: "Ofertas",
+        tag: "Promoção",
+        desc: "Perfeito para datas comemorativas e campanhas semanais no Instagram e Google.",
+        preco: "R$ 129,90",
+        imagem: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let selectedCategory = "Todos";
+    let perfilEscolhido = "";
+    let entregaEscolhida = "";
+
+    function waLink(texto) {
+      return `https://wa.me/${MEU_WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    }
+
+    document.getElementById("floatWhatsApp").href = waLink(
+      "Olá! Vi a loja modelo da NEXUS Digital e quero fazer uma vitrine digital e melhorar o Google da minha loja."
+    );
+    document.getElementById("btnPlan1").href = waLink(
+      "Olá! Tenho interesse no pacote *Vitrine Google + Catálogo Digital* para minha loja."
+    );
+    document.getElementById("btnPlan2").href = waLink(
+      "Olá! Tenho interesse no pacote *Vitrine + Vídeos Curtos (Reels/TikTok)* para minha loja."
+    );
+
+    function switchMode(mode) {
+      const isDemo = mode === "demo";
+      document.getElementById("demoContainer").style.display = isDemo ? "block" : "none";
+      document.getElementById("plansContainer").classList.toggle("active", !isDemo);
+      document.getElementById("btnModeDemo").classList.toggle("active", isDemo);
+      document.getElementById("btnModePlans").classList.toggle("active", !isDemo);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function atualizarSimulador() {
+      const p = document.getElementById("perfilSelect").value;
+      const o = document.getElementById("objetivoSelect").value;
+      document.getElementById("resultadoSimulador").innerHTML =
+        `Opção selecionada: <strong>${p} • ${o}</strong> (enviada junto com o pedido).`;
+      return `${p} (${o})`;
+    }
+
+    function salvarSimulador() {
+      perfilEscolhido = atualizarSimulador();
+      document.getElementById("statusSimulador").textContent = perfilEscolhido;
+      filterProducts();
+      closeModal("modalSimulador");
+    }
+
+    function atualizarEntrega() {
+      const e = document.getElementById("entregaSelect").value;
+      document.getElementById("resultadoEntrega").innerHTML =
+        `<strong>${e}</strong><br>Informação enviada automaticamente para o WhatsApp.`;
+      return e;
+    }
+
+    function salvarEntrega() {
+      entregaEscolhida = atualizarEntrega();
+      document.getElementById("statusEntrega").textContent = entregaEscolhida;
+      filterProducts();
+      closeModal("modalEntrega");
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const term = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("catalogGrid");
+
+      const filtered = itensDemo.filter(item => {
+        const matchCat = selectedCategory === "Todos" || item.categoria === selectedCategory;
+        const matchText = item.nome.toLowerCase().includes(term) || item.desc.toLowerCase().includes(term);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        let msg = `Olá! Testei a loja modelo da NEXUS Digital com o item *${item.nome}* (${item.preco}) e quero saber como ter um catálogo assim na minha loja.`;
+        if (perfilEscolhido) msg += `\n• Opção testada: *${perfilEscolhido}*`;
+        if (entregaEscolhida) msg += `\n• Entrega testada: *${entregaEscolhida}*`;
+
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="tag">${item.tag}</span>
+              <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${item.categoria}</span>
+              <h2 class="card-title">${item.nome}</h2>
+              <p class="card-desc">${item.desc}</p>
+              <div class="card-price">${item.preco}</div>
+              <a class="btn-buy" href="${waLink(msg)}" target="_blank">
+                Testar Pedido no WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    filterProducts();
+  </script>
+</body>
+</html>
